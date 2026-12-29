@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" nve-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>starter-app</title>
+  </head>
+  <body>
+    <nve-page>
+      <nve-page-header slot="header">
+        <h1 slot="prefix" nve-text="heading sm">starter-app</h1>
+      </nve-page-header>
+      <main nve-layout="column gap:lg pad:lg">
+        <h2 nve-text="heading">Runtime check</h2>
+        <p nve-text="body">Check whether the app is running in Tauri or in your browser.</p>
+        <div nve-layout="row gap:sm">
+          <nve-button id="check-runtime">Check runtime</nve-button>
+        </div>
+        <p id="runtime-status" role="status" nve-text="body"></p>
+      </main>
+    </nve-page>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

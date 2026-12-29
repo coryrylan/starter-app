@@ -1,0 +1,36 @@
+{
+  "name": "@starter-app/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "wireit",
+    "preview": "vite preview"
+  },
+  "wireit": {
+    "build": {
+      "command": "tsc --noEmit && vite build",
+      "files": [
+        "src/**/*",
+        "vite.config.ts",
+        "tsconfig.json",
+        "../../tsconfig.base.json",
+        "package.json"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    }
+  },
+  "dependencies": {
+    "@nvidia-elements/core": "catalog:",
+    "@nvidia-elements/styles": "catalog:",
+    "@nvidia-elements/themes": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "wireit": "catalog:"
+  }
+}

@@ -1,0 +1,12 @@
+packages:
+  - 'projects/*'
+
+catalog:
+  '@nvidia-elements/core': 2.34.0
+  '@nvidia-elements/styles': 2.2.1
+  '@nvidia-elements/themes': 2.0.4
+  typescript: 6.0.3
+  vite: 8.4.6
+  wireit: 0.15.0
+
+minimumReleaseAge: 1440

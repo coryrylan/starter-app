@@ -1,0 +1,116 @@
+{
+  "name": "starter-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "wireit",
+    "build:web": "wireit",
+    "ci": "wireit",
+    "format:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+    "install:local": "wireit",
+    "test": "wireit",
+    "test:rust": "wireit",
+    "test:web": "wireit",
+    "typecheck": "wireit",
+    "tauri": "tauri"
+  },
+  "wireit": {
+    "ci": {
+      "dependencies": [
+        "typecheck",
+        "build",
+        "test",
+        "format:rust"
+      ]
+    },
+    "build": {
+      "dependencies": [
+        "build:web",
+        "build:rust"
+      ]
+    },
+    "build:rust": {
+      "command": "pnpm tauri build --no-bundle -- --locked",
+      "dependencies": [
+        "build:web"
+      ]
+    },
+    "build:web": {
+      "command": "vite build",
+      "dependencies": [
+        "typecheck"
+      ],
+      "files": [
+        "src/**/*",
+        "vite.config.ts",
+        "tsconfig.json",
+        "../../tsconfig.base.json",
+        "package.json"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "install:local": {
+      "command": "node scripts/install-local.js",
+      "env": {
+        "STARTER_APP_DESTINATION": {
+          "external": true
+        }
+      }
+    },
+    "test": {
+      "dependencies": [
+        "test:web",
+        "test:rust"
+      ]
+    },
+    "test:rust": {
+      "command": "cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings && cargo test --locked --manifest-path src-tauri/Cargo.toml",
+      "dependencies": [
+        "build:web"
+      ]
+    },
+    "test:web": {
+      "command": "vitest run",
+      "dependencies": [
+        "typecheck"
+      ],
+      "files": [
+        "src/**/*",
+        "vite.config.ts",
+        "tsconfig.json",
+        "../../tsconfig.base.json",
+        "package.json"
+      ],
+      "output": []
+    },
+    "typecheck": {
+      "command": "tsc --noEmit",
+      "files": [
+        "src/**/*.ts",
+        "vite.config.ts",
+        "tsconfig.json",
+        "../../tsconfig.base.json",
+        "package.json"
+      ],
+      "output": []
+    }
+  },
+  "dependencies": {
+    "@nvidia-elements/core": "catalog:",
+    "@nvidia-elements/styles": "catalog:",
+    "@nvidia-elements/themes": "catalog:",
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "jsdom": "31.3.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "5.1.2",
+    "wireit": "catalog:"
+  }
+}

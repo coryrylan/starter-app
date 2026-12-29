@@ -1,0 +1,19 @@
+[settings]
+lockfile = true
+
+[tools]
+node = "26.15.1"
+pnpm = "12.31.0"
+rust = { version = "1.101.0", profile = "minimal", components = ["rustfmt", "clippy"] }
+
+[tasks.clean]
+description = "Remove ignored files and build outputs"
+run = "git clean -dfX"
+
+[tasks.install]
+description = "Install the pinned toolchain and workspace dependencies"
+run = ["mise install", "mise exec -- pnpm install --frozen-lockfile --prefer-offline"]
+
+[tasks.setup]
+description = "Clean the workspace, install dependencies, and run CI checks"
+run = ["mise run clean", "mise run install", "pnpm run ci"]

@@ -1,0 +1,30 @@
+.guide,
+.guide-footer {
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  padding-inline: clamp(var(--nve-ref-size-400), 4vw, var(--nve-ref-size-800));
+}
+
+.guide {
+  padding-block: clamp(var(--nve-ref-size-800), 6vw, calc(2 * var(--nve-ref-size-800)));
+}
+
+.intro > p,
+.prose {
+  max-inline-size: 65ch;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--nve-ref-space-md);
+  overflow-wrap: anywhere;
+}
+
+.guide-footer {
+  inline-size: 100%;
+}
+
+.guide-footer > div {
+  padding-block: var(--nve-ref-size-600);
+}

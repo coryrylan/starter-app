@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" nve-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Download and try starter-app builds for Apple Silicon Macs, Windows, and Debian or Ubuntu." />
+    <title>starter-app</title>
+  </head>
+  <body>
+    <nve-page document-scroll>
+      <nve-page-header slot="header">
+        <nve-icon slot="prefix" name="computer" aria-hidden="true"></nve-icon>
+        <span slot="prefix" nve-text="heading sm">starter-app</span>
+        <nve-button slot="suffix" container="flat">
+          <a href="https://github.com/coryrylan/starter-app" aria-label="Source on GitHub">GitHub</a>
+        </nve-button>
+      </nve-page-header>
+      <main class="guide" nve-layout="column gap:xl align:horizontal-stretch">
+        <header class="intro" nve-layout="column gap:lg align:left">
+          <h1 nve-text="display md">starter-app</h1>
+          <p nve-text="body lg muted">Download starter-app for Apple Silicon Macs, Windows, Debian, or Ubuntu.</p>
+          <nve-button interaction="emphasis" size="lg">
+            <a href="#install">Install the app</a>
+          </nve-button>
+        </header>
+        <nve-divider></nve-divider>
+        <section aria-labelledby="install" nve-layout="column gap:lg align:horizontal-stretch">
+          <div class="prose" nve-layout="column gap:sm">
+            <h2 id="install" tabindex="-1" nve-text="heading lg">Install</h2>
+            <p nve-text="body">
+              Sign in to GitHub and open the latest successful CI run triggered by a published release in the
+              <a
+                href="https://github.com/coryrylan/starter-app/actions/workflows/ci.yml?query=event%3Arelease+is%3Asuccess"
+                nve-text="link"
+                >coryrylan/starter-app repository</a
+              >. Under <strong>Artifacts</strong>, download the installer ZIP listed for your platform and extract it.
+            </p>
+          </div>
+          <div class="platforms">
+            <nve-card>
+              <nve-card-header><h3 nve-text="heading sm">macOS (Apple Silicon only)</h3></nve-card-header>
+              <nve-card-content>
+                <div nve-layout="column gap:sm">
+                  <p nve-text="body sm muted"><code nve-text="code">installer-starter-app-macos-arm64-dev</code></p>
+                  <p nve-text="body sm">Requires macOS Ventura 13.3 or later.</p>
+                  <p nve-text="body">
+                    This <code nve-text="code">.dmg</code> is a CI development build without Developer ID signing or
+                    notarization. Gatekeeper may block it. For general installation, use a release signed with Developer
+                    ID and notarized by Apple.
+                  </p>
+                </div>
+              </nve-card-content>
+            </nve-card>
+            <nve-card>
+              <nve-card-header><h3 nve-text="heading sm">Windows</h3></nve-card-header>
+              <nve-card-content>
+                <div nve-layout="column gap:sm">
+                  <p nve-text="body sm muted"><code nve-text="code">installer-starter-app-windows-latest</code></p>
+                  <p nve-text="body">
+                    Run the <code nve-text="code">-setup.exe</code> installer and follow the prompts.
+                  </p>
+                </div>
+              </nve-card-content>
+            </nve-card>
+            <nve-card>
+              <nve-card-header><h3 nve-text="heading sm">Debian and Ubuntu</h3></nve-card-header>
+              <nve-card-content>
+                <div nve-layout="column gap:sm">
+                  <p nve-text="body sm muted"><code nve-text="code">installer-starter-app-ubuntu-latest</code></p>
+                  <p nve-text="body">Install the <code nve-text="code">.deb</code> file with your package manager.</p>
+                </div>
+              </nve-card-content>
+            </nve-card>
+          </div>
+        </section>
+        <nve-divider></nve-divider>
+        <section class="prose" aria-labelledby="usage" nve-layout="column gap:sm">
+          <h2 id="usage" nve-text="heading lg">Use the app</h2>
+          <ol nve-text="list" nve-layout="column gap:xs">
+            <li>Open <strong>starter-app</strong> from your applications menu.</li>
+            <li>
+              Select <strong>Check runtime</strong>. The app shows <strong>Desktop runtime</strong> followed by your
+              operating system.
+            </li>
+          </ol>
+          <p nve-text="body muted">
+            If you see <strong>Browser preview</strong>, open the installed app and try again.
+          </p>
+        </section>
+      </main>
+      <footer slot="footer" class="guide-footer">
+        <nve-divider></nve-divider>
+        <div nve-layout="row gap:md align:vertical-center align:wrap">
+          <a href="https://github.com/coryrylan/starter-app#readme" nve-text="link sm">Developer setup</a>
+          <a href="https://github.com/coryrylan/starter-app/blob/main/LICENSE" nve-text="link sm">MIT License</a>
+        </div>
+      </footer>
+    </nve-page>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
